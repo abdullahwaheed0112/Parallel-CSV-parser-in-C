@@ -1,0 +1,8 @@
+[ingester PID=15792 PPID=15791] starting — dir='./data' fifo='/tmp/pipeline_fifo'
+[ingester PID=15792] found 3 CSV file(s)
+[ingester PID=15792] FIFO connected
+[ingester PID=15792] processing './data/sensor_data (Copy 2).csv' (file_id=0)
+[ingester PID=15792] processing './data/sensor_data.csv' (file_id=1)
+[ingester PID=15792] processing './data/sensor_data (Copy).csv' (file_id=2)
+[ingester PID=15792] sending EOF sentinel
+[ingester PID=15792] done — files=3 chunks=3 bytes=1440

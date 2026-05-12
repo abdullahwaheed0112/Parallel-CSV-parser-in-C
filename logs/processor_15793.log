@@ -1,0 +1,26 @@
+[processor PID=15793 PPID=15791] starting | N=2 Q=4 FIFO=/tmp/pipeline_fifo SHM=/pipeline_shm SEM=/pipeline_shm_sem
+[processor PID=15793] waiting to open FIFO '/tmp/pipeline_fifo'...
+[processor PID=15793] FIFO open — pipeline active
+[processor worker-0 PID=15793] started
+[processor worker-1 PID=15793] started
+[processor reader PID=15793] started, reading from FIFO
+[processor reader PID=15793] enqueued chunk_id=0 (480 bytes)
+[processor reader PID=15793] enqueued chunk_id=1 (480 bytes)
+[processor reader PID=15793] enqueued chunk_id=2 (480 bytes)
+[processor reader PID=15793] EOF sentinel received
+[processor reader PID=15793] sending 2 poison pills
+[processor worker-0 PID=15793] processed chunk_id=0
+[processor worker-1 PID=15793] processed chunk_id=1
+[processor worker-0 PID=15793] processed chunk_id=2
+[processor worker-0 PID=15793] poison pill — exiting
+[processor worker-1 PID=15793] poison pill — exiting
+[processor PID=15793] reader thread done
+[processor PID=15793] all 2 workers done
+[processor PID=15793] ── IoT Results (4 devices) ──
+  SensorA                   readings=15      avg=28.3200  anomalies=3
+  SensorB                   readings=15      avg=27.5200  anomalies=3
+  SensorC                   readings=15      avg=27.1400  anomalies=0
+  SensorD                   readings=15      avg=43.3600  anomalies=3
+[processor PID=15793] 4 device records written to shared memory '/pipeline_shm'
+[processor PID=15793] named semaphore '/pipeline_shm_sem' posted — reporter notified
+[processor PID=15793] exiting cleanly (status 0)

@@ -1,0 +1,9 @@
+[ingester PID=7382 PPID=7381] starting — dir='./data' fifo='/tmp/pipeline_fifo'
+[ingester PID=7382] found 4 CSV file(s)
+[ingester PID=7382] FIFO connected
+[ingester PID=7382] processing './data/sensor_data (Copy 2).csv' (file_id=0)
+[ingester PID=7382] processing './data/sensor_data.csv' (file_id=1)
+[ingester PID=7382] processing './data/sensor_data_large.csv' (file_id=2)
+[ingester PID=7382] processing './data/sensor_data (Copy).csv' (file_id=3)
+[ingester PID=7382] sending EOF sentinel
+[ingester PID=7382] done — files=4 chunks=370 bytes=24001440

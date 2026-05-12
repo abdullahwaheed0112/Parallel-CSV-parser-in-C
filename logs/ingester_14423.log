@@ -1,0 +1,20 @@
+[ingester PID=14423 PPID=14422] starting — dir='./data' fifo='/tmp/pipeline_fifo'
+[ingester PID=14423] found 15 CSV file(s)
+[ingester PID=14423] FIFO connected
+[ingester PID=14423] processing './data/sensor_data_large (Copy 7).csv' (file_id=0)
+[ingester PID=14423] processing './data/sensor_data_large (Copy 17).csv' (file_id=1)
+[ingester PID=14423] processing './data/sensor_data_large (Copy 10).csv' (file_id=2)
+[ingester PID=14423] processing './data/sensor_data (Copy 2).csv' (file_id=3)
+[ingester PID=14423] processing './data/sensor_data_large (Copy 18).csv' (file_id=4)
+[ingester PID=14423] processing './data/sensor_data_large (Copy 29).csv' (file_id=5)
+[ingester PID=14423] processing './data/sensor_data_large (Copy 9).csv' (file_id=6)
+[ingester PID=14423] processing './data/sensor_data_large (Copy 8).csv' (file_id=7)
+[ingester PID=14423] processing './data/sensor_data_large (Copy 19).csv' (file_id=8)
+[ingester PID=14423] processing './data/sensor_data_large (Copy 20).csv' (file_id=9)
+[ingester PID=14423] processing './data/sensor_data_large (Copy 27).csv' (file_id=10)
+[ingester PID=14423] processing './data/sensor_data_large (Copy 30).csv' (file_id=11)
+[ingester PID=14423] processing './data/sensor_data.csv' (file_id=12)
+[ingester PID=14423] processing './data/sensor_data_large (Copy 28).csv' (file_id=13)
+[ingester PID=14423] processing './data/sensor_data (Copy).csv' (file_id=14)
+[ingester PID=14423] sending EOF sentinel
+[ingester PID=14423] done — files=15 chunks=4407 bytes=288001440
