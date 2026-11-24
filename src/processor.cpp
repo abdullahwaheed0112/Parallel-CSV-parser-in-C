@@ -283,6 +283,28 @@ static void enqueue_poison_pill()
     sem_post(&g_sem_full);
 }
 
+// read() on a FIFO may return fewer bytes than asked for, so keep reading until len bytes arrived.
+// Returns len on success, 0 if the FIFO closed before any byte, a smaller positive number if it closed
+// mid-way, and -1 on error (errno is kept; EINTR is returned only when a shutdown was requested).
+static ssize_t read_full(int fd, void *buf, size_t len)
+{
+    size_t done = 0;
+    while (done < len)
+    {
+        ssize_t n = read(fd, (char *)buf + done, len - done);
+        if (n == 0)
+            break;
+        if (n < 0)
+        {
+            if (errno == EINTR && !g_shutdown)
+                continue;
+            return -1;
+        }
+        done += (size_t)n;
+    }
+    return (ssize_t)done;
+}
+
 static void *reader_thread(void *arg)
 {
     ReaderArgs *ra = (ReaderArgs *)arg;
@@ -299,7 +321,7 @@ static void *reader_thread(void *arg)
 
         // simple chunk header and its reading here
         ChunkHeader hdr;
-        ssize_t n = read(fd, &hdr, sizeof(hdr));
+        ssize_t n = read_full(fd, &hdr, sizeof(hdr));
 
         if (n == 0)
         {
@@ -320,6 +342,13 @@ static void *reader_thread(void *arg)
             break;
         }
 
+        if (n != (ssize_t)sizeof(hdr))
+        {
+            fprintf(stderr,
+                    "[processor reader PID=%d] FIFO closed in the middle of a chunk header\n", getpid());
+            break;
+        }
+
         // eof
         if (hdr.byte_count == -1)
         {
@@ -336,10 +365,17 @@ static void *reader_thread(void *arg)
         int want = (hdr.byte_count <= MAX_CHUNK_DATA)
                        ? hdr.byte_count
                        : MAX_CHUNK_DATA;
-        ssize_t got = read(fd, chunk.data, (size_t)want);
+        ssize_t got = read_full(fd, chunk.data, (size_t)want);
         if (got < 0)
         {
             perror("read chunk data");
+            break;
+        }
+        if (got != (ssize_t)want)
+        {
+            fprintf(stderr,
+                    "[processor reader PID=%d] FIFO closed after %d of %d chunk bytes; chunk dropped\n",
+                    getpid(), (int)got, want);
             break;
         }
         chunk.header.byte_count = (int)got;
