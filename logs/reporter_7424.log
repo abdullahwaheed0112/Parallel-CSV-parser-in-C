@@ -1,8 +1,0 @@
-[reporter PID=7424 PPID=7421] starting — shm='/pipeline_shm' sem='/pipeline_shm_sem' out='./output'
-[reporter PID=7424] semaphore opened, waiting for processor...
-[reporter PID=7424] semaphore acquired — processor done
-[reporter PID=7424] 4 device(s) read from shared memory
-[reporter PID=7424] report.txt written to './output/report.txt'
-[reporter PID=7424] report.csv written to './output/report.csv'
-[reporter PID=7424] sending SIGUSR1 to dispatcher PID=7421
-[reporter PID=7424] done — exiting with status 0
