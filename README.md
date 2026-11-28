@@ -1,8 +1,15 @@
-# Parallel CSV Parser: a multi-process IoT sensor pipeline in C and C++
+# Parallel CSV Parser: a multi-process sensor pipeline in C and C++
 
-A four-process pipeline that reads CSV sensor files, aggregates them with a pool of worker threads and writes per-device reports. After a bug fix made while preparing this repository, it processes a 1,000,000-row, 24 MB input in about 0.3-0.6 s on WSL2 and its counts, sums and averages match an independent Python aggregation in every run.
+**Found and fixed a bug that silently dropped half the input: 486,478 of 1,000,000 records processed before, all of them after.**
 
-> **Group project.** This was built by a team. See [My role](#my-role) for who wrote what.
+| | |
+|---|---|
+| **Problem** | Aggregate sensor readings fast using cooperating processes. On a 1,000,000-row file the pipeline lost data and invented devices that did not exist. |
+| **Solution** | Four processes talking over a FIFO, shared memory, semaphores and signals. The fix reads each pipe message completely instead of assuming one `read()` returns it all. |
+| **Result** | **Counts, sums and averages match an independent Python calculation for 1, 2, 4 and 8 threads**, in about 0.3 to 0.6 s on WSL2. |
+| **My role** | Group project. I wrote the ingester and reporter; the later pipe fix is in a teammate's processor. |
+
+![Records processed before and after the fix](docs/images/records_processed.png)
 
 ## Problem
 
@@ -100,6 +107,7 @@ src/
 scripts/generate_data.py   recreates the large input
 data/sensor_data.csv       20-row sample
 report/architecture.png    architecture diagram
+docs/images/               results chart
 run.sh, Makefile           build and launch
 ```
 
