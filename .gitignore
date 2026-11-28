@@ -1,0 +1,15 @@
+# build outputs
+ingester
+processor
+reporter
+newdispatcher
+*.o
+# runtime
+logs/
+output/
+*.log
+# editor lock files and local junk
+.~lock.*
+~$*
+# large generated inputs (recreate with scripts/generate_data.py)
+data/*large*
